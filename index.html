@@ -132,6 +132,15 @@ ul.cross li::before{content:"\00d7";position:absolute;left:5px;top:-3px;font-wei
 .draftbox h3{font-size:20px;margin-bottom:4px}
 .draftbox textarea{min-height:200px;line-height:1.55}
 #check .draftbox,#project .draftbox{background:var(--bg)}
+nav a[aria-current=page]{background:#ffffff2e;color:#fff;font-weight:700}
+.pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-block:24px}
+.pager a{display:flex;flex-direction:column;text-decoration:none;padding:14px 18px;border-radius:12px;background:var(--panel);min-width:min(100%,220px)}
+.pager a span{font-size:13.5px;color:var(--soft)}.pager a b{font-size:18px}
+.pager a.next{margin-left:auto;text-align:right}
+.pager a:hover{background:var(--line)}
+main>section[hidden]{display:none}
+.brand{flex:none}
+@media(min-width:900px){nav{flex-wrap:wrap;overflow:visible;gap:0}nav a{padding:8px 8px;font-size:14.5px}}
 .result{position:sticky;top:80px;background:var(--bg);border-radius:14px;padding:20px;border:3px solid var(--line)}
 .result.ok{border-color:var(--s)}.result.part{border-color:#d9a400}.result.no{border-color:var(--c)}
 .verdict{font-size:22px;font-weight:800;margin:0 0 6px}
@@ -182,25 +191,25 @@ footer h3{color:#fff;font-size:16px}footer li{margin-bottom:4px}
 
 <header>
   <div class="wrap">
-    <a class="brand" href="#top"><span class="dots"><i style="background:var(--c)"></i><i style="background:var(--a)"></i><i style="background:var(--s)"></i></span>&nbsp;ISH CAS hub</a>
+    <a class="brand" href="#home"><span class="dots"><i style="background:var(--c)"></i><i style="background:var(--a)"></i><i style="background:var(--s)"></i></span>&nbsp;ISH CAS hub</a>
     <nav aria-label="Sections">
-      <a href="#tldr">CAS in 60 seconds</a>
+      <a href="#home">Home</a>
       <a href="#what">What is CAS</a>
-      <a href="#expected">What's expected</a>
-      <a href="#outcomes">Learning outcomes</a>
-      <a href="#check">Check your plan</a>
-      <a href="#project">Plan a project</a>
+      <a href="#expected">Expectations</a>
+      <a href="#outcomes">Outcomes</a>
+      <a href="#check">Plan check</a>
+      <a href="#project">Project planner</a>
       <a href="#ideas">Ideas</a>
       <a href="#reflect">Reflections</a>
-      <a href="#ethics">Ethics and safety</a>
+      <a href="#ethics">Ethics</a>
       <a href="#faq">FAQ</a>
-      <a href="#policy">ISH CAS policy</a>
+      <a href="#policy">Policy</a>
     </nav>
   </div>
 </header>
 
 <main id="top">
-<section class="band hero">
+<section class="band hero" id="home">
   <div class="wrap">
     <div>
       <h1>CAS at ISH: what it is, what you do, and how to check your plan</h1>
@@ -241,7 +250,7 @@ footer h3{color:#fff;font-size:16px}footer li{margin-bottom:4px}
 </section>
 
 
-<section class="band" id="tldr">
+<section class="band" id="tldr" data-page="home">
   <div class="wrap">
     <h2>CAS in 60 seconds</h2>
     <div class="tldr">
@@ -691,6 +700,7 @@ footer h3{color:#fff;font-size:16px}footer li{margin-bottom:4px}
     <div class="note"><b>Something unclear or different from what you were told?</b> Ask the CAS Coordinator. The policy is reviewed periodically, so check that you are reading the latest version.</div>
   </div>
 </section>
+<nav class="band pager" id="pager" aria-label="Previous and next page"></nav>
 </main>
 
 <footer class="band">
@@ -1001,6 +1011,30 @@ $('rbReset').addEventListener('click',()=>{DR.rbDraft=false;$('rb').reset();$('r
 $('rbCopy').addEventListener('click',async()=>{if(!$('rbDraft').value&&!rbText){$('rbMsg').textContent='Nothing to copy yet.';return}try{await navigator.clipboard.writeText($('rbDraft').value||rbText);$('rbMsg').textContent='Copied. Paste it into the reflection box in ManageBac.'}catch(e){$('rbMsg').textContent='Copying was blocked by your browser. Select the text and copy it yourself.'}});
 rbUpdate();wireDraft('rb',rbUpdate);
 
+}
+</script>
+<script>
+{
+const PAGES=[...document.querySelectorAll('header nav a')].map(a=>[a.getAttribute('href').slice(1),a.textContent]);
+const secs=[...document.querySelectorAll('main>section')];
+const pageOf=sec=>sec.dataset.page||sec.id;
+function route(){
+ const h=decodeURIComponent(location.hash.slice(1))||'home';
+ const el=document.getElementById(h);
+ const sec=el&&el.closest('main>section');
+ const page=sec?pageOf(sec):'home';
+ secs.forEach(x=>{x.hidden=pageOf(x)!==page});
+ document.querySelectorAll('header nav a').forEach(a=>{a.getAttribute('href')==='#'+page?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+ const i=PAGES.findIndex(p=>p[0]===page);
+ const prev=PAGES[i-1],next=PAGES[i+1];
+ document.getElementById('pager').innerHTML=(prev?`<a href="#${prev[0]}"><span>Previous</span><b>${prev[1]}</b></a>`:'')+(next?`<a class="next" href="#${next[0]}"><span>Next</span><b>${next[1]}</b></a>`:'');
+ const cur=document.querySelector('header nav a[aria-current]');if(cur&&cur.parentNode.scrollWidth>cur.parentNode.clientWidth)cur.parentNode.scrollLeft=cur.offsetLeft-cur.parentNode.clientWidth/2;
+ const t=PAGES[i];document.title=t&&page!=='home'?t[1]+' | ISH CAS hub':'ISH CAS hub';
+ requestAnimationFrame(()=>{if(el&&el!==sec)el.scrollIntoView();
+ else if(sec&&sec.dataset.page&&h!==page)sec.scrollIntoView();
+ else window.scrollTo(0,0)});
+}
+addEventListener('hashchange',route);route();
 }
 </script>
 </body>
