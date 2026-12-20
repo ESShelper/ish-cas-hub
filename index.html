@@ -128,6 +128,10 @@ ul.cross li::before{content:"\00d7";position:absolute;left:5px;top:-3px;font-wei
 .mixkey span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;background:var(--k)}
 .wc{font-size:13.5px;color:var(--soft);margin-top:4px}
 #rb fieldset{background:var(--bg)}
+.draftbox{background:var(--bg);border-radius:14px;padding:20px;margin-top:20px;border:3px solid var(--s)}
+.draftbox h3{font-size:20px;margin-bottom:4px}
+.draftbox textarea{min-height:200px;line-height:1.55}
+#check .draftbox,#project .draftbox{background:var(--bg)}
 .result{position:sticky;top:80px;background:var(--bg);border-radius:14px;padding:20px;border:3px solid var(--line)}
 .result.ok{border-color:var(--s)}.result.part{border-color:#d9a400}.result.no{border-color:var(--c)}
 .verdict{font-size:22px;font-weight:800;margin:0 0 6px}
@@ -394,6 +398,9 @@ footer h3{color:#fff;font-size:16px}footer li{margin-bottom:4px}
             <p>Give it a short working title <small>Optional, only used in the summary on this page.</small></p>
             <input type="text" id="title" maxlength="80" placeholder="For example: weekly climbing sessions">
           </div>
+          <div class="q"><p>What will you do, and how often? <small>Used to write your ManageBac description.</small></p><textarea id="ckWhat" rows="2" placeholder="For example: I will join a bouldering club and train twice a week"></textarea></div>
+          <div class="q"><p>Why do you want to do it?</p><textarea id="ckWhy" rows="2" placeholder="For example: I have never climbed and I'm scared of heights"></textarea></div>
+          <div class="q"><p>What do you hope to achieve? <small>A specific goal you can check at the end.</small></p><textarea id="ckGoal" rows="2" placeholder="For example: climb a 5c route without stopping by June"></textarea></div>
           <div class="q">
             <p>Which strand or strands does it fit?</p>
             <div class="opts">
@@ -432,6 +439,17 @@ footer h3{color:#fff;font-size:16px}footer li{margin-bottom:4px}
       </aside>
     </div>
 
+    <div class="draftbox">
+      <h3>Your ManageBac description and goals</h3>
+      <p class="src" style="margin-top:0">A draft for the "Description & goals" box in ManageBac. It's built only from what you typed. Edit it here, then copy it.</p>
+      <textarea id="ckDraft" rows="9" aria-label="Your ManageBac description and goals"></textarea>
+      <div class="btns">
+        <button type="button" id="ckDCopy">Copy this text</button>
+        <button type="button" class="ghost" id="ckDRe">Rebuild from my answers</button>
+      </div>
+      <p class="privacy" id="ckDMsg" role="status"></p>
+    </div>
+
     <h3 style="margin-top:48px;font-size:24px">Checking your whole programme</h3>
     <p>Use this before each interview. Tick what you can already show in your ManageBac portfolio.</p>
     <div class="progbar"><span id="progN">0 of 0</span><div class="meter"><i id="progBar"></i></div></div>
@@ -464,6 +482,7 @@ footer h3{color:#fff;font-size:16px}footer li{margin-bottom:4px}
         </fieldset>
         <fieldset>
           <legend>How you'll follow the CAS stages</legend>
+          <small style="color:var(--soft)">Write full sentences, starting with "we" or "I". They become your proposal below.</small>
           <div class="q"><p>Investigation <small>What did you find out about your interests, skills and (for service) the need? Who did you talk to?</small></p><textarea id="ppInv" rows="3"></textarea></div>
           <div class="q"><p>Preparation <small>Roles, timeline, resources, skills you need to learn.</small></p><textarea id="ppPrep" rows="3"></textarea></div>
           <div class="q"><p>Action <small>What will you actually do, and how often?</small></p><textarea id="ppAct" rows="3"></textarea></div>
@@ -490,6 +509,17 @@ footer h3{color:#fff;font-size:16px}footer li{margin-bottom:4px}
         <p class="privacy" id="ppMsg" role="status"></p>
       </aside>
     </div>
+    <div class="draftbox">
+      <h3>Your project proposal</h3>
+      <p class="src" style="margin-top:0">A draft proposal written through the five CAS stages. It's built only from what you typed. Edit it here, then copy it.</p>
+      <textarea id="ppDraft" rows="9" aria-label="Your project proposal"></textarea>
+      <div class="btns">
+        <button type="button" id="ppDCopy">Copy this text</button>
+        <button type="button" class="ghost" id="ppDRe">Rebuild from my answers</button>
+      </div>
+      <p class="privacy" id="ppDMsg" role="status"></p>
+    </div>
+
   </div>
 </section>
 
@@ -584,6 +614,17 @@ footer h3{color:#fff;font-size:16px}footer li{margin-bottom:4px}
       </aside>
     </div>
 
+
+    <div class="draftbox">
+      <h3>Your reflection</h3>
+      <p class="src" style="margin-top:0">Your blocks joined into one reflection. It's built only from what you typed. Edit it here, then copy it.</p>
+      <textarea id="rbDraft" rows="9" aria-label="Your reflection"></textarea>
+      <div class="btns">
+        <button type="button" id="rbDCopy">Copy this text</button>
+        <button type="button" class="ghost" id="rbDRe">Rebuild from my answers</button>
+      </div>
+      <p class="privacy" id="rbDMsg" role="status"></p>
+    </div>
     <h3 style="margin-top:40px;font-size:24px">Before you submit: check your reflection</h3>
     <div class="prog" id="rchk"></div>
     <p class="src">Nothing is saved.</p>
@@ -669,6 +710,18 @@ footer h3{color:#fff;font-size:16px}footer li{margin-bottom:4px}
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tidy=t=>{t=(t||'').trim().replace(/\s+/g,' ');if(!t)return '';t=t[0].toUpperCase()+t.slice(1);return /[.!?…"”')]$/.test(t)?t:t+'.'};
+const low=t=>{t=tidy(t);if(!t)return '';return /^(I\b|I'|[A-Z]{2,}|[A-Z][a-z]+[A-Z])/.test(t)?t:t[0].toLowerCase()+t.slice(1)};
+const startsI=t=>/^I(\b|')/.test(t.trim());
+const lead=(p,t,iPass)=>{t=(t||'').trim();if(!t)return '';if(iPass&&startsI(t))return tidy(t);const last=p.trim().split(' ').pop().toLowerCase().replace(/[^a-z]/g,'');if(last&&t.toLowerCase().startsWith(last+' '))t=t.slice(last.length+1);return p+low(t)};
+const andList=a=>a.length<2?(a[0]||''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
+const loName=n=>`LO${n} (${LOS[n-1][0].charAt(0).toLowerCase()+LOS[n-1][0].slice(1)})`;
+const DR={};
+const setDraft=(id,txt)=>{if(!DR[id])$(id).value=txt};
+const wireDraft=(pfx,fn)=>{const id=pfx+'Draft';$(id).addEventListener('input',()=>{DR[id]=true});
+ $(pfx+'DRe').addEventListener('click',()=>{DR[id]=false;fn();$(pfx+'DMsg').textContent='Rebuilt from your answers.'});
+ $(pfx+'DCopy').addEventListener('click',async()=>{const v=$(id).value.trim();if(!v){$(pfx+'DMsg').textContent='Nothing to copy yet.';return}try{await navigator.clipboard.writeText(v);$(pfx+'DMsg').textContent='Copied. Paste it into ManageBac.'}catch(e){$(pfx+'DMsg').textContent='Copying was blocked by your browser. Select the text and copy it yourself.'}})};
+
 
 const LOS=[
  ["Identify own strengths and develop areas for growth","You can see yourself as someone with different abilities and skills, some more developed than others.",["You name a strength and a weakness honestly and say how an experience showed them.","You choose an experience because it targets something you want to improve.","You compare where you started with where you ended up."]],
@@ -741,14 +794,19 @@ function update(){
  if(s.kind==='single')d+=`<p class="src">Single experiences count, but a strong programme is more than one-off events.</p>`;
  $('detail').innerHTML=d;
  const title=$('title').value.trim();
+ {const g=id=>$(id).value.trim();const lines=[];
+  const w=lead('I will ',g('ckWhat'),true),y=lead('I want to do this because ',g('ckWhy')),gl=lead('My goal is to ',g('ckGoal'),true);
+  [w,y,gl].forEach(x=>x&&lines.push(x));
+  if(strands.length||los.length)lines.push([strands.length?`This experience fits ${andList(strands.map(x=>x.toLowerCase()))}`:'',los.length?`${strands.length?'and I':'I'} hope it will give me evidence for ${andList(los.map(loName))}`:''].filter(Boolean).join(' ')+'.');
+  setDraft('ckDraft',lines.join(' '));}
  summary=[`CAS plan self-check: ${title||'untitled idea'}`,`Strands: ${strands.join(', ')||'none chosen'}`,`Type: ${s.kind||'not chosen'}`,`Result: ${v}`,
   ...(fails.length?['To fix:',...fails.map(q=>'- '+q.fix)]:[]),...(unsure.length?['To check:',...unsure.map(q=>'- '+q.t)]:[]),
   `Learning outcomes aimed for: ${los.map(n=>'LO'+n).join(', ')||'none chosen'}`].join('\n');
 }
 $('chk').addEventListener('change',update);$('chk').addEventListener('input',update);
-$('reset').addEventListener('click',()=>{$('chk').reset();$('copyMsg').textContent='';update()});
+$('reset').addEventListener('click',()=>{DR.ckDraft=false;$('chk').reset();$('copyMsg').textContent='';update()});
 $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(summary);$('copyMsg').textContent='Copied. Paste it into your ManageBac proposal if it helps.'}catch(e){$('copyMsg').textContent='Copying was blocked by your browser. Select the text and copy it yourself.'}});
-update();
+update();wireDraft('ck',update);
 
 const PROG=["I have a plan for my CAS programme","I am doing CAS regularly (ideally weekly) and will keep going for at least 18 months","I can use the CAS stages when I plan experiences","I have a balance between creativity, activity and service","I have done, or planned, at least one CAS project lasting at least a month",...LOS.map((l,i)=>`Evidence for LO${i+1}: ${l[0].charAt(0).toLowerCase()+l[0].slice(1)}`),"I have reflected on significant CAS experiences","Supervisor comments are on ManageBac where needed","Interview 1 completed","Interview 2 completed","Interview 3 completed","My CAS portfolio is complete"];
 $('prog').innerHTML=PROG.map((p,i)=>`<label><input type="checkbox" id="pg${i}"><span>${p}</span></label>`).join('');
@@ -814,13 +872,19 @@ function ppUpdate(){
  $('ppVerdict').textContent=done?"Plan complete":`${filled} of ${total} parts filled in`;
  $('ppRes').className='result '+(done&&!warn.some(w=>/before the start|at least one month|Choose|collaborative/.test(w))?'ok':'part');
  $('ppDetail').innerHTML=(ok.length?`<h3>Looking good</h3><ul>${ok.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'')+(warn.length?`<h3>Check these</h3><ul>${warn.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'')+`<p class="src">Next: put the plan into ManageBac and ask your supervisor to approve it before you start.</p>`;
+ {const fmt=d=>d?d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}):'';
+  const p1=[g('ppTitle')||st.length?`Our CAS project${g('ppTitle')?`, "${g('ppTitle')}",`:''} ${st.length?`combines ${andList(st.map(x=>x.toLowerCase()))}`:'is a CAS project'}${g('ppOrg')?`, working with ${g('ppOrg')}`:''}.`:'',tidy(g('ppFocus'))].filter(Boolean).join(' ');
+  const p2=g('ppRoles')?'Roles in our group: '+tidy(g('ppRoles')):'';
+  const p3=[lead('To investigate, ',g('ppInv')),lead('To prepare, ',g('ppPrep')),lead('In the action stage, ',g('ppAct')),lead('To reflect, ',g('ppRef')),lead('To share what we did, ',g('ppDem'))].filter(Boolean).join(' ');
+  const p4=[a&&b?`The project will run from ${fmt(a)} to ${fmt(b)}.`:'',risk==='yes'?'A risk assessment will be completed before we start.':risk==='unsure'?'We will check with our supervisor whether a risk assessment is needed.':'',los.length?`Through this project I aim to show ${andList(los.map(x=>loName(+x.slice(2))))}.`:''].filter(Boolean).join(' ');
+  setDraft('ppDraft',[p1,p2,p3,p4].filter(Boolean).join('\n\n'));}
  ppText=[`CAS project plan: ${g('ppTitle')||'untitled'}`,`Strands: ${st.join(', ')||'not chosen'}`,`Dates: ${g('ppStart')||'?'} to ${g('ppEnd')||'?'}`,
   ...PPF.slice(1).map(([id,l])=>`${l}: ${g(id)||'-'}`),`Risk assessment needed: ${risk||'not answered'}`,`Learning outcomes: ${los.join(', ')||'none chosen'}`].join('\n');
 }
 $('pp').addEventListener('input',ppUpdate);$('pp').addEventListener('change',ppUpdate);
-$('ppReset').addEventListener('click',()=>{$('pp').reset();$('ppMsg').textContent='';ppUpdate()});
-$('ppCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(ppText);$('ppMsg').textContent='Copied. Paste it into your ManageBac proposal.'}catch(e){$('ppMsg').textContent='Copying was blocked by your browser. Select the text and copy it yourself.'}});
-ppUpdate();
+$('ppReset').addEventListener('click',()=>{DR.ppDraft=false;$('pp').reset();$('ppMsg').textContent='';ppUpdate()});
+$('ppCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('ppDraft').value||ppText);$('ppMsg').textContent='Copied. Paste it into your ManageBac proposal.'}catch(e){$('ppMsg').textContent='Copying was blocked by your browser. Select the text and copy it yourself.'}});
+ppUpdate();wireDraft('pp',ppUpdate);
 
 /* ethics */
 const ETH=[
@@ -919,13 +983,21 @@ function rbUpdate(){
  $('rbRes').className='result '+(parts===7&&!fix.length?'ok':tot?'part':'');
  $('rbDetail').innerHTML=(tot?`<div class="mixkey">${RBB.map(([, h, , ,c],i)=>`<span style="--k:${c}">${h.slice(3)} ${tot?Math.round(100*w[i]/tot):0}%</span>`).join('')}</div>`:'')+
   (good.length?`<h3>Working</h3><ul>${good.map(x=>`<li>${x}</li>`).join('')}</ul>`:'')+(fix.length?`<h3>To improve</h3><ul>${fix.map(x=>`<li>${x}</li>`).join('')}</ul>`:'');
+ {const exp=g('rbExp');const OPEN={"I discovered something":"This reflection is about a moment of discovery","I learned or mastered a skill":"This reflection is about a skill I learned","I faced a challenge":"This reflection is about a challenge I faced","Something made me feel strongly":"This reflection is about a moment that made me feel strongly","I achieved something":"This reflection is about something I achieved","Start of an experience":"This reflection is from the start of","End of an experience":"This reflection is from the end of"};
+  let op='';if(why){op=OPEN[why];op+=/of$/.test(op)?(exp?' '+exp:' this experience'):(exp?' in '+exp:'');op+='.'}
+  const p1=[op,tidy(g('rbDesc'))].filter(Boolean).join(' ');
+  const p2=[lead('At the time, I felt ',g('rbFeel'),true),lead('Looking back, ',g('rbThink'))].filter(Boolean).join(' ');
+  const p3=g('rbAsk')?'It also left me wondering: '+tidy(g('rbAsk')):'';
+  const p4=los.map(n=>`This shows ${loName(n)}: ${low(g('rbLoT'+n))}`).filter(x=>!/: $/.test(x)).join(' ');
+  const p5=[lead('Next time, I want to ',g('rbNext'),true),ev.length?`I have attached ${andList(ev.map(e=>e==='Supervisor comment'?'a supervisor comment':e==='Document or link'?'a document or link':(/^[AEIOU]/.test(e)?'an ':'a ')+e.toLowerCase()))} as evidence.`:''].filter(Boolean).join(' ');
+  setDraft('rbDraft',[p1,p2,p3,p4,p5].filter(Boolean).join('\n\n'));}
  rbText=[g('rbExp')?`Reflection: ${g('rbExp')}`:'',why?`Why now: ${why}`:'',g('rbDesc'),g('rbFeel'),g('rbThink'),g('rbAsk'),
   ...los.map(n=>`LO${n} (${LOS[n-1][0]}): ${g('rbLoT'+n)}`),g('rbNext')?`Next step: ${g('rbNext')}`:'',ev.length?`Evidence attached: ${ev.join(', ')}`:''].filter(Boolean).join('\n\n');
 }
 $('rb').addEventListener('input',rbUpdate);$('rb').addEventListener('change',rbUpdate);
-$('rbReset').addEventListener('click',()=>{$('rb').reset();$('rbMsg').textContent='';rbUpdate()});
-$('rbCopy').addEventListener('click',async()=>{if(!rbText){$('rbMsg').textContent='Nothing to copy yet.';return}try{await navigator.clipboard.writeText(rbText);$('rbMsg').textContent='Copied. Paste it into the reflection box in ManageBac.'}catch(e){$('rbMsg').textContent='Copying was blocked by your browser. Select the text and copy it yourself.'}});
-rbUpdate();
+$('rbReset').addEventListener('click',()=>{DR.rbDraft=false;$('rb').reset();$('rbMsg').textContent='';rbUpdate()});
+$('rbCopy').addEventListener('click',async()=>{if(!$('rbDraft').value&&!rbText){$('rbMsg').textContent='Nothing to copy yet.';return}try{await navigator.clipboard.writeText($('rbDraft').value||rbText);$('rbMsg').textContent='Copied. Paste it into the reflection box in ManageBac.'}catch(e){$('rbMsg').textContent='Copying was blocked by your browser. Select the text and copy it yourself.'}});
+rbUpdate();wireDraft('rb',rbUpdate);
 
 }
 </script>
