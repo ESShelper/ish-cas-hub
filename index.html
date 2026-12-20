@@ -122,6 +122,12 @@ mark{background:light-dark(#fff3c4,#3a3112);color:inherit;border-radius:4px;padd
 mark::after{content:attr(data-k);font-size:12px;font-weight:700;background:var(--ink);color:var(--bg);border-radius:4px;padding:1px 6px;margin-left:5px;vertical-align:2px;white-space:nowrap}
 ul.cross{padding-left:0;list-style:none}ul.cross li{padding-left:28px;position:relative;margin-bottom:8px}
 ul.cross li::before{content:"\00d7";position:absolute;left:5px;top:-3px;font-weight:800;font-size:21px;color:var(--c)}
+.mix{display:flex;height:12px;border-radius:6px;overflow:hidden;background:var(--panel);margin:0 0 6px}
+.mix i{display:block;height:100%}
+.mixkey{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13.5px;color:var(--soft);margin-bottom:10px}
+.mixkey span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;background:var(--k)}
+.wc{font-size:13.5px;color:var(--soft);margin-top:4px}
+#rb fieldset{background:var(--bg)}
 .result{position:sticky;top:80px;background:var(--bg);border-radius:14px;padding:20px;border:3px solid var(--line)}
 .result.ok{border-color:var(--s)}.result.part{border-color:#d9a400}.result.no{border-color:var(--c)}
 .verdict{font-size:22px;font-weight:800;margin:0 0 6px}
@@ -540,6 +546,44 @@ footer h3{color:#fff;font-size:16px}footer li{margin-bottom:4px}
       </div>
     </div>
 
+
+    <h3 style="margin-top:44px;font-size:24px" id="rbuild">Reflection builder</h3>
+    <p>Build your reflection block by block, then copy it into ManageBac. The builder gives you feedback as you write. It won't write anything for you.</p>
+    <div class="note"><b>Nothing you type here is saved or sent anywhere.</b> It disappears when you close or refresh the page, so copy your reflection before you leave.</div>
+    <div class="checker">
+      <form id="rb" autocomplete="off" onsubmit="return false">
+        <fieldset>
+          <legend>The moment</legend>
+          <div class="q"><p>Which experience is this for? <small>Optional, only used in the copied text.</small></p><input type="text" id="rbExp" maxlength="100" placeholder="For example: climbing club"></div>
+          <div class="q"><p>Why reflect now?</p><div class="opts" id="rbWhy"></div></div>
+        </fieldset>
+        <fieldset id="rbBlocks"></fieldset>
+        <fieldset>
+          <legend>5. Link it to learning outcomes</legend>
+          <small style="color:var(--soft)">Only pick outcomes you can point to in what you wrote. Not every reflection needs one.</small>
+          <div class="opts" id="rbLo" style="margin-top:10px"></div>
+          <div id="rbLoWhy"></div>
+        </fieldset>
+        <fieldset>
+          <legend>6. Evidence and next step</legend>
+          <div class="q"><p>What evidence will you attach in ManageBac?</p><div class="opts" id="rbEv"></div></div>
+          <div class="q"><p>What will you do next? <small>A goal, a change, or what you'll try next time.</small></p><textarea id="rbNext" rows="2"></textarea></div>
+        </fieldset>
+      </form>
+      <aside class="result" id="rbRes" aria-live="polite">
+        <p class="verdict" id="rbVerdict">Start writing</p>
+        <div class="meter"><i id="rbBar"></i></div>
+        <p class="src" style="margin:0 0 4px">Balance of your writing</p><div class="mix" id="rbMix"></div>
+        <div id="rbDetail"></div>
+        <div class="btns">
+          <button type="button" id="rbCopy">Copy reflection</button>
+          <button type="button" class="ghost" id="rbReset">Clear all</button>
+        </div>
+        <p class="privacy" id="rbMsg" role="status"></p>
+        <p class="src">Feedback is a guide only. Your supervisor decides whether a reflection is meaningful enough for sign-off.</p>
+      </aside>
+    </div>
+
     <h3 style="margin-top:40px;font-size:24px">Before you submit: check your reflection</h3>
     <div class="prog" id="rchk"></div>
     <p class="src">Nothing is saved.</p>
@@ -830,6 +874,58 @@ const BLOCKS=[
 $('blockList').innerHTML=BLOCKS.map(([h,p,e])=>`<li><b>${h}</b>${p}<i>${e}</i></li>`).join('');
 const RCHK=["It's about a specific moment that mattered, not a list of everything I did","It goes beyond what happened: I say how I felt and what I thought","I explain why I made choices, or what I'd do differently","I ask at least one real question, about me, others or the issue","If I claim a learning outcome, I show exactly where and how I met it","It's honest and in my own words","Evidence (photo, video, audio or a document) is attached in ManageBac","It's saved under the right experience in ManageBac"];
 $('rchk').innerHTML=RCHK.map((t,i)=>`<label><input type="checkbox" id="rc${i}"><span>${t}</span></label>`).join('');
+
+/* reflection builder */
+const RBB=[
+ ["rbDesc","1. Describe","What happened at this moment? Keep it short and specific.","I froze halfway up the route at the same overhang as last week.","var(--soft)"],
+ ["rbFeel","2. Feel","How did you feel, and why?","Relieved more than proud, because…","var(--c)"],
+ ["rbThink","3. Think","Why did you act as you did? What did you notice? What would you change?","I realised it wasn't strength, it was trust in my feet…","var(--a)"],
+ ["rbAsk","4. Ask","What questions does this raise about you, others or the issue?","Why am I more afraid of falling than of failing?","var(--s)"]
+];
+$('rbBlocks').innerHTML='<legend>Write it</legend>'+RBB.map(([id,h,p,ph])=>`<div class="q"><p>${h} <small>${p}</small></p><textarea id="${id}" rows="3" placeholder="${esc(ph)}"></textarea><div class="wc" id="${id}W"></div></div>`).join('');
+const WHY=["I discovered something","I learned or mastered a skill","I faced a challenge","Something made me feel strongly","I achieved something","Start of an experience","End of an experience"];
+$('rbWhy').innerHTML=WHY.map((w,i)=>`<label><input type="radio" name="rbWhy" id="rbWhy${i}" value="${esc(w)}"> ${w}</label>`).join('');
+$('rbLo').innerHTML=LOS.map((l,i)=>`<label title="${esc(l[0])}"><input type="checkbox" id="rbLo${i+1}"> LO${i+1}</label>`).join('');
+$('rbLoWhy').innerHTML=LOS.map((l,i)=>`<div class="q" id="rbLoQ${i+1}" hidden><p>Where does this reflection show LO${i+1}? <small>${l[0]}</small></p><textarea id="rbLoT${i+1}" rows="2"></textarea></div>`).join('');
+const EV=["Photo","Video","Audio","Document or link","Supervisor comment"];
+$('rbEv').innerHTML=EV.map((e,i)=>`<label><input type="checkbox" id="rbEv${i}"> ${e}</label>`).join('');
+const wc=t=>(t.trim().match(/\S+/g)||[]).length;
+let rbText='';
+function rbUpdate(){
+ const g=id=>$(id).value.trim();
+ const w=RBB.map(([id])=>wc(g(id)));
+ RBB.forEach(([id],i)=>{$(id+'W').textContent=w[i]?w[i]+' words':''});
+ const tot=w.reduce((a,b)=>a+b,0);
+ $('rbMix').innerHTML=tot?RBB.map(([, , , ,c],i)=>`<i style="width:${100*w[i]/tot}%;background:${c}"></i>`).join(''):'';
+ const los=LOS.map((_,i)=>i+1).filter(n=>$('rbLo'+n).checked);
+ LOS.forEach((_,i)=>{$('rbLoQ'+(i+1)).hidden=!$('rbLo'+(i+1)).checked});
+ const ev=EV.filter((_,i)=>$('rbEv'+i).checked);
+ const why=(document.querySelector('input[name=rbWhy]:checked')||{}).value;
+ const good=[],fix=[];
+ if(w[0])good.push("You describe the moment.");else fix.push("Describe the moment in a sentence or two.");
+ if(w[1])good.push("You say how you felt.");else fix.push("Say how you felt, and why.");
+ if(w[2]>=15)good.push("You think about your choices and what you noticed.");else fix.push(w[2]?"Go deeper in Think: why did you act that way, and what would you change?":"Add Think: this is what makes a reflection strong.");
+ if(w[3])good.push("You ask a real question.");else fix.push("Ask at least one question the experience raised.");
+ if(tot>=20&&w[0]/tot>0.6)fix.push("Most of it is describing what happened. Cut some description and add more thinking and feeling.");
+ const loMissing=los.filter(n=>wc(g('rbLoT'+n))<5);
+ if(los.length&&!loMissing.length)good.push("You show where each learning outcome appears.");
+ loMissing.forEach(n=>fix.push(`Explain where this reflection shows LO${n}, or untick it.`));
+ if(los.length>3)fix.push("That's a lot of outcomes for one reflection. Keep the ones you can really show.");
+ if(ev.length)good.push("You're attaching evidence.");else fix.push("Choose evidence to attach in ManageBac.");
+ if(g('rbNext'))good.push("You have a next step.");else fix.push("Add a next step.");
+ const parts=[w[0]>0,w[1]>0,w[2]>=15,w[3]>0,!loMissing.length,ev.length>0,!!g('rbNext')].filter(Boolean).length;
+ $('rbBar').style.width=Math.round(100*parts/7)+'%';
+ $('rbVerdict').textContent=!tot?"Start writing":parts===7&&fix.length===0?"Ready to copy":parts>=5?"Nearly there":"Keep going";
+ $('rbRes').className='result '+(parts===7&&!fix.length?'ok':tot?'part':'');
+ $('rbDetail').innerHTML=(tot?`<div class="mixkey">${RBB.map(([, h, , ,c],i)=>`<span style="--k:${c}">${h.slice(3)} ${tot?Math.round(100*w[i]/tot):0}%</span>`).join('')}</div>`:'')+
+  (good.length?`<h3>Working</h3><ul>${good.map(x=>`<li>${x}</li>`).join('')}</ul>`:'')+(fix.length?`<h3>To improve</h3><ul>${fix.map(x=>`<li>${x}</li>`).join('')}</ul>`:'');
+ rbText=[g('rbExp')?`Reflection: ${g('rbExp')}`:'',why?`Why now: ${why}`:'',g('rbDesc'),g('rbFeel'),g('rbThink'),g('rbAsk'),
+  ...los.map(n=>`LO${n} (${LOS[n-1][0]}): ${g('rbLoT'+n)}`),g('rbNext')?`Next step: ${g('rbNext')}`:'',ev.length?`Evidence attached: ${ev.join(', ')}`:''].filter(Boolean).join('\n\n');
+}
+$('rb').addEventListener('input',rbUpdate);$('rb').addEventListener('change',rbUpdate);
+$('rbReset').addEventListener('click',()=>{$('rb').reset();$('rbMsg').textContent='';rbUpdate()});
+$('rbCopy').addEventListener('click',async()=>{if(!rbText){$('rbMsg').textContent='Nothing to copy yet.';return}try{await navigator.clipboard.writeText(rbText);$('rbMsg').textContent='Copied. Paste it into the reflection box in ManageBac.'}catch(e){$('rbMsg').textContent='Copying was blocked by your browser. Select the text and copy it yourself.'}});
+rbUpdate();
 
 }
 </script>
