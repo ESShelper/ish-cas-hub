@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ISH CAS hub</title>
+<meta name="claude:search" content="A student guide to Creativity, Activity and Service (CAS) in the IB Diploma Programme at International School Haarlem. Students read what CAS is and what is expected, check whether a planned CAS experience or project meets the criteria, browse ideas and sample reflections, and read a summary of the school CAS policy. Bright single-page site with a three-circle strand diagram and an interactive checklist.">
+<meta name="description" content="What CAS is, what is expected of you, a plan self-check, ideas and the ISH CAS policy in plain words.">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#12171d);--ink:light-dark(#14202b,#e9eef3);--soft:light-dark(#50606e,#a9b6c2);
+--line:light-dark(#dbe2e8,#2b3540);--panel:light-dark(#f3f6f8,#1a2129);--deep:light-dark(#14202b,#0b0f14);
+--c:#e4572e;--a:#2a7de1;--s:#17986a;--cbg:light-dark(#fdebe5,#3a1d15);--abg:light-dark(#e6f0fc,#132a45);--sbg:light-dark(#e2f5ed,#0f3326);
+--warn:light-dark(#fff4d6,#3a3112);--warnink:light-dark(#6b4e00,#f3d88a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0 0 .5em;font-weight:800;letter-spacing:-.01em}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:19px;line-height:1.25}
+p,li{max-width:70ch}a{color:inherit;text-underline-offset:3px}
+.band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:18.5px;color:var(--soft)}
+.src{font-size:13.5px;color:var(--soft);margin-top:1em}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.card{background:var(--panel);border-radius:14px;padding:20px}
+.card h3{margin-top:0}
+.alt{background:var(--panel)}.alt .card{background:var(--bg)}
+/* nav */
+header{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff}
+header .wrap{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px)}
+.brand{font-weight:800;white-space:nowrap;text-decoration:none;display:flex;align-items:center;gap:8px}
+.dots{display:inline-flex}.dots i{width:12px;height:12px;border-radius:50%;margin-right:-3px;display:block}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}nav::-webkit-scrollbar{display:none}
+nav a{flex:none;text-decoration:none;padding:10px 12px;border-radius:8px;font-size:15px;color:#d5dde5}
+nav a:hover,nav a:focus-visible{background:#ffffff1f;color:#fff}
+:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+/* hero */
+.hero{background:var(--deep);color:#fff;padding-top:clamp(24px,4vw,56px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero p{color:#c9d3dc}.hero .lead{color:#c9d3dc}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:12px;margin-top:26px}
+.facts div{border-top:3px solid #ffffff40;padding-top:10px}
+.facts b{display:block;font-size:34px;line-height:1;color:#fff}.facts span{font-size:14px;color:#c9d3dc}
+.facts div:nth-child(1){border-color:var(--c)}.facts div:nth-child(2){border-color:var(--a)}.facts div:nth-child(3){border-color:var(--s)}
+svg.venn{width:100%;height:auto;max-height:460px}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}svg.venn{max-height:320px}}
+/* strands */
+.strand{border-radius:14px;padding:22px}
+.strand.c{background:var(--cbg)}.strand.a{background:var(--abg)}.strand.s{background:var(--sbg)}
+.strand h3{font-size:24px}.strand.c h3{color:var(--c)}.strand.a h3{color:var(--a)}.strand.s h3{color:var(--s)}
+.strand blockquote{margin:0 0 12px;font-weight:600;font-size:17px}
+/* stages */
+.steps{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px;counter-reset:st}
+.steps li{counter-increment:st;background:var(--panel);border-radius:12px;padding:16px 16px 18px;position:relative}
+.steps li::before{content:counter(st);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:800;margin-bottom:10px}
+.steps b{display:block;font-size:17px;margin-bottom:4px}
+/* timeline */
+.tl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:22px;position:relative}
+.tl div{padding:18px 16px 0 0;border-top:4px solid var(--ink);position:relative}
+.tl div::before{content:"";position:absolute;top:-12px;left:0;width:20px;height:20px;border-radius:50%;background:var(--bg);border:4px solid var(--ink)}
+.tl b{display:block;font-size:18px}
+@media(max-width:600px){.tl{grid-template-columns:1fr}.tl div{border-top:0;border-left:4px solid var(--ink);padding:0 0 18px 28px}.tl div::before{top:0;left:-12px}}
+ul.tick{padding-left:0;list-style:none}ul.tick li{padding-left:28px;position:relative;margin-bottom:8px}
+ul.tick li::before{content:"";position:absolute;left:4px;top:.45em;width:12px;height:7px;border-left:3px solid var(--s);border-bottom:3px solid var(--s);transform:rotate(-45deg)}
+.note{background:var(--warn);color:var(--warnink);border-radius:12px;padding:14px 18px;margin:18px 0}
+.note b{color:inherit}
+/* LOs */
+details.lo{background:var(--panel);border-radius:12px;margin-bottom:10px}
+.alt details.lo{background:var(--bg)}
+details.lo summary{cursor:pointer;padding:16px 18px;font-weight:700;display:flex;gap:14px;align-items:baseline;list-style:none;min-height:44px}
+details.lo summary::-webkit-details-marker{display:none}
+details.lo summary span{flex:none;font-size:14px;background:var(--ink);color:var(--bg);border-radius:6px;padding:2px 8px}
+details.lo summary::after{content:"+";margin-left:auto;font-size:22px;line-height:1}
+details.lo[open] summary::after{content:"\2212"}
+details.lo .in{padding:0 18px 16px}
+/* checker */
+.checker{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:900px){.checker{grid-template-columns:1fr}}
+fieldset{border:0;margin:0 0 16px;padding:18px;background:var(--bg);border-radius:14px}
+legend{font-weight:800;font-size:18px;padding:0;float:left;width:100%;margin-bottom:10px}
+legend+*{clear:both}
+.q{border-top:1px solid var(--line);padding:12px 0}
+.q:first-of-type{border-top:0}
+.q p{margin:0 0 8px;font-weight:600}
+.q small{display:block;font-weight:400;color:var(--soft);font-size:14px;margin-top:2px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border:2px solid var(--line);border-radius:10px;cursor:pointer;font-size:15.5px;background:var(--bg)}
+.opts input{width:18px;height:18px;margin:0;accent-color:var(--ink)}
+.opts label:has(input:checked){border-color:var(--ink);background:var(--panel)}
+.opts label.sc:has(input:checked){border-color:var(--c)}.opts label.sa:has(input:checked){border-color:var(--a)}.opts label.ss:has(input:checked){border-color:var(--s)}
+input[type=text]{font:inherit;font-size:16px;width:100%;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px}
+textarea{font:inherit;font-size:16px;width:100%;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);resize:vertical}
+input[type=date]{font:inherit;font-size:16px;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px;width:100%}
+#project .checker fieldset{background:var(--panel)}
+#project .opts label{background:var(--bg)}
+.tldr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(20px,4vw,48px);margin-top:18px}
+@media(max-width:820px){.tldr{grid-template-columns:1fr}}
+.tldr h3{font-size:20px}
+.tldr .what p{font-size:18px}
+.tc{color:var(--c)}.ta{color:var(--a)}.ts{color:var(--s)}
+.nope{background:var(--panel);border-radius:14px;padding:18px 20px;margin-top:18px}
+.nope ul{list-style:none;padding:0;margin:0}.nope li{padding-left:26px;position:relative;margin-bottom:6px}
+.nope li::before{content:"\00d7";position:absolute;left:4px;top:-2px;font-weight:800;font-size:20px;color:var(--c)}
+ol.todo{list-style:none;padding:0;margin:0;counter-reset:td;display:grid;gap:10px}
+ol.todo li{counter-increment:td;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start;background:var(--panel);border-radius:12px;padding:14px 16px;max-width:none}
+ol.todo li::before{content:counter(td);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--s);color:#fff;font-weight:800}
+ol.todo li:nth-child(3n+1)::before{background:var(--c)}ol.todo li:nth-child(3n+2)::before{background:var(--a)}
+.go{font-weight:600;margin-top:14px}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px;margin-top:22px}
+.rules div{background:var(--bg);border-radius:14px;padding:18px;border-top:5px solid var(--a)}
+.rules div:nth-child(1){border-color:var(--c)}.rules div:nth-child(3){border-color:var(--s)}.rules div:nth-child(4){border-color:var(--ink)}
+.rules b{display:block;font-size:26px;line-height:1.1;margin-bottom:6px}.rules span{color:var(--soft)}
+ol.blocks{list-style:none;padding:0;margin:16px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;counter-reset:bk}
+ol.blocks li{counter-increment:bk;background:var(--bg);border-radius:12px;padding:16px 18px;max-width:none}
+ol.blocks li b{display:block;font-size:18px;margin-bottom:4px}
+ol.blocks li b::before{content:counter(bk) ". "}
+ol.blocks li i{display:block;font-style:normal;color:var(--soft);font-size:15px;margin-top:6px}
+mark{background:light-dark(#fff3c4,#3a3112);color:inherit;border-radius:4px;padding:1px 2px}
+mark::after{content:attr(data-k);font-size:12px;font-weight:700;background:var(--ink);color:var(--bg);border-radius:4px;padding:1px 6px;margin-left:5px;vertical-align:2px;white-space:nowrap}
+ul.cross{padding-left:0;list-style:none}ul.cross li{padding-left:28px;position:relative;margin-bottom:8px}
+ul.cross li::before{content:"\00d7";position:absolute;left:5px;top:-3px;font-weight:800;font-size:21px;color:var(--c)}
+.result{position:sticky;top:80px;background:var(--bg);border-radius:14px;padding:20px;border:3px solid var(--line)}
+.result.ok{border-color:var(--s)}.result.part{border-color:#d9a400}.result.no{border-color:var(--c)}
+.verdict{font-size:22px;font-weight:800;margin:0 0 6px}
+.meter{height:12px;background:var(--panel);border-radius:6px;overflow:hidden;margin:8px 0 14px}
+.meter i{display:block;height:100%;background:var(--s);width:0;transition:width .3s}
+.result ul{padding-left:20px;margin:6px 0 12px}.result li{margin-bottom:6px;font-size:15px}
+.result h3{font-size:16px;margin:14px 0 4px}
+button{font:inherit;font-weight:700;min-height:44px;padding:10px 18px;border-radius:10px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button.ghost{background:transparent;color:var(--ink)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.privacy{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;color:var(--soft);margin-top:12px}
+.lochips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.lochips span{font-size:13.5px;padding:3px 9px;border-radius:20px;background:var(--panel);color:var(--soft)}
+.lochips span.on{background:var(--s);color:#fff}
+/* programme check */
+.prog{display:grid;gap:8px}
+.prog label{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;background:var(--bg);border-radius:10px;cursor:pointer;min-height:44px}
+.prog input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--s)}
+.progbar{display:flex;align-items:center;gap:14px;margin:12px 0 16px;font-weight:700}
+.progbar .meter{flex:1;margin:0}
+/* ideas */
+.ideas h3{display:flex;align-items:center;gap:10px}
+.ideas h3 i{width:14px;height:14px;border-radius:50%;flex:none}
+.ideas ul{padding-left:20px;margin:0}.ideas li{margin-bottom:6px}
+.sample{background:var(--bg);border-radius:14px;padding:20px;border-left:6px solid var(--a)}
+.sample.weak{border-left-color:var(--line)}
+.sample p{margin:.4em 0}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 8px;border-radius:6px;background:var(--panel);margin-right:6px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--soft)}
+.scroll{overflow-x:auto}
+/* policy */
+.dl{display:flex;flex-wrap:wrap;gap:18px;align-items:center;background:var(--deep);color:#fff;border-radius:16px;padding:22px 24px;margin:18px 0 26px}
+.dl .doc{width:54px;height:68px;border-radius:6px;background:#fff;position:relative;flex:none}
+.dl .doc::before{content:"PDF";position:absolute;bottom:8px;left:0;right:0;text-align:center;font-size:12px;font-weight:800;color:var(--c)}
+.dl .doc::after{content:"";position:absolute;top:0;right:0;border-width:0 14px 14px 0;border-style:solid;border-color:var(--deep) var(--deep) #cfd6dc #cfd6dc}
+.dl p{margin:0;color:#c9d3dc}.dl b{color:#fff;font-size:18px}
+.dl a.btn{margin-left:auto;background:#fff;color:#14202b;font-weight:800;text-decoration:none;padding:12px 20px;border-radius:10px;min-height:44px;display:inline-flex;align-items:center}
+footer{background:var(--deep);color:#c9d3dc;font-size:14.5px}
+footer h3{color:#fff;font-size:16px}footer li{margin-bottom:4px}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700;color:var(--soft)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="dots"><i style="background:var(--c)"></i><i style="background:var(--a)"></i><i style="background:var(--s)"></i></span>&nbsp;ISH CAS hub</a>
+    <nav aria-label="Sections">
+      <a href="#tldr">CAS in 60 seconds</a>
+      <a href="#what">What is CAS</a>
+      <a href="#expected">What's expected</a>
+      <a href="#outcomes">Learning outcomes</a>
+      <a href="#check">Check your plan</a>
+      <a href="#project">Plan a project</a>
+      <a href="#ideas">Ideas</a>
+      <a href="#reflect">Reflections</a>
+      <a href="#ethics">Ethics and safety</a>
+      <a href="#faq">FAQ</a>
+      <a href="#policy">ISH CAS policy</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="band hero">
+  <div class="wrap">
+    <div>
+      <h1>CAS at ISH: what it is, what you do, and how to check your plan</h1>
+      <p class="lead">Creativity, Activity and Service is one of the three parts of the IB Diploma core, with the Extended Essay and Theory of Knowledge. It is not graded, but you must complete it to receive the Diploma.</p>
+      <div class="facts">
+        <div><b>3</b><span>strands: creativity, activity, service</span></div>
+        <div><b>7</b><span>learning outcomes to show evidence for</span></div>
+        <div><b>18</b><span>months minimum, ideally something every week</span></div>
+        <div><b>1+</b><span>CAS project lasting at least a month</span></div>
+        <div><b>3</b><span>formal interviews with your CAS Coordinator</span></div>
+      </div>
+    </div>
+    <svg class="venn" viewBox="0 0 420 400" role="img" aria-label="Three overlapping circles labelled Creativity, Activity and Service, with CAS experiences where they meet">
+      <defs>
+        <radialGradient id="gc" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ff7a52"/><stop offset="1" stop-color="#e4572e"/></radialGradient>
+        <radialGradient id="ga" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#5aa0f0"/><stop offset="1" stop-color="#2a7de1"/></radialGradient>
+        <radialGradient id="gs" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#3cc48f"/><stop offset="1" stop-color="#17986a"/></radialGradient>
+      </defs>
+      <ellipse cx="210" cy="378" rx="170" ry="14" fill="#000" opacity=".25"/>
+      <g style="mix-blend-mode:screen">
+        <circle cx="145" cy="140" r="118" fill="url(#gc)" opacity=".9"/>
+        <circle cx="275" cy="140" r="118" fill="url(#ga)" opacity=".9"/>
+        <circle cx="210" cy="250" r="118" fill="url(#gs)" opacity=".9"/>
+      </g>
+      <g fill="#fff" font-family="system-ui,sans-serif" font-weight="800" text-anchor="middle">
+        <text x="112" y="112" font-size="22">Creativity</text>
+        <text x="112" y="134" font-size="12.5" font-weight="500" opacity=".95">make or perform</text>
+        <text x="310" y="112" font-size="22">Activity</text>
+        <text x="310" y="134" font-size="12.5" font-weight="500" opacity=".95">move your body</text>
+        <text x="210" y="322" font-size="22">Service</text>
+        <text x="210" y="344" font-size="12.5" font-weight="500" opacity=".95">meet a real need</text>
+        <circle cx="210" cy="178" r="46" fill="#14202b" opacity=".85"/>
+        <text x="210" y="174" font-size="14">CAS</text>
+        <text x="210" y="192" font-size="12" font-weight="600">experiences</text>
+      </g>
+    </svg>
+  </div>
+</section>
+
+
+<section class="band" id="tldr">
+  <div class="wrap">
+    <h2>CAS in 60 seconds</h2>
+    <div class="tldr">
+      <div class="what">
+        <h3>What CAS is</h3>
+        <p>Doing things you care about outside your subjects: <b class="tc">making</b> something, <b class="ta">moving</b> your body, and <b class="ts">helping</b> a community with a real need. You do it, reflect on it and keep the evidence on ManageBac.</p>
+        <p><b>No CAS, no IB Diploma.</b> It isn't graded, but you must complete it.</p>
+        <div class="nope">
+          <h3>Doesn't count</h3>
+          <ul>
+            <li>Counting hours (nobody counts them)</li>
+            <li>Coursework, IAs, TOK or the EE</li>
+            <li>Paid work as service</li>
+            <li>Just watching or attending something</li>
+            <li>Anything you started before a supervisor approved it</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <h3>What you need to do</h3>
+        <ol class="todo">
+          <li><span><b>Start at the beginning of DP1</b> and keep going, ideally every week, for at least 18 months.</span></li>
+          <li><span><b>Do a mix of creativity, activity and service.</b> Things you already do can count if you set new goals.</span></li>
+          <li><span><b>Get approval before you start.</b> Propose each experience on ManageBac and wait for your supervisor's OK. Outside school, your supervisor must be an adult and not family.</span></li>
+          <li><span><b>Do at least one CAS project</b> with other people, lasting at least a month.</span></li>
+          <li><span><b>Every experience needs at least one real reflection before it can be signed off.</b> Reflect when something matters (a challenge, a breakthrough, a setback), not after every session. Photos, video or audio count too.</span></li>
+          <li><span><b>Show evidence of all 7 learning outcomes</b> in your ManageBac portfolio.</span></li>
+          <li><span><b>Turn up to your 3 interviews</b> with the CAS Coordinator, with your portfolio up to date.</span></li>
+        </ol>
+        <p class="go">Not sure an idea counts? <a href="#check">Check your plan</a>. Stuck or behind? Talk to the CAS Coordinator now, not in May.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="what">
+  <div class="wrap">
+    <h2>CAS is a set of experiences you choose, built around your own interests</h2>
+    <p class="lead">Every student's CAS programme looks different. You decide what to do, plan it, take part, reflect on what you learn, and keep evidence in your ManageBac CAS portfolio.</p>
+    <div class="grid" style="margin-top:24px">
+      <div class="strand c">
+        <h3>Creativity</h3>
+        <blockquote>Exploring and extending ideas leading to an original or interpretive product or performance.</blockquote>
+        <p>Music, art, design, writing, film, cooking, crafts, coding a website and much more. Watching a concert or visiting an exhibition does not count on its own: you have to create or perform something.</p>
+      </div>
+      <div class="strand a">
+        <h3>Activity</h3>
+        <blockquote>Physical exertion contributing to a healthy lifestyle.</blockquote>
+        <p>Team or individual sport, dance, fitness training, outdoor recreation. If you already train, set yourself new goals. Activity is adapted for students whose circumstances or health need it.</p>
+      </div>
+      <div class="strand s">
+        <h3>Service</h3>
+        <blockquote>Collaborative and reciprocal engagement with the community in response to an authentic need.</blockquote>
+        <p>Working with people, animals or the environment on a need you have checked is real. Service is unpaid, and it should benefit both the community and you.</p>
+      </div>
+    </div>
+
+    <h3 style="margin-top:40px;font-size:24px">Experiences, series and the CAS project</h3>
+    <div class="grid">
+      <div class="card"><h3>A single experience</h3><p>One event, such as a hike. It counts, but a strong CAS programme is more than one-off events.</p></div>
+      <div class="card"><h3>A series of experiences</h3><p>Something you plan and keep doing, such as regular visits to a care home or weekly training towards a goal.</p></div>
+      <div class="card"><h3>A CAS project</h3><p>A collaborative, planned series of experiences lasting at least a month, done with other students or with community members. Everyone must do at least one.</p></div>
+    </div>
+
+    <h3 style="margin-top:40px;font-size:24px">Use the five CAS stages to plan</h3>
+    <ol class="steps">
+      <li><b>Investigation</b>Find your interests, skills and areas to grow. For service, find and confirm a real need.</li>
+      <li><b>Preparation</b>Decide roles, make a plan and timeline, gather resources, learn any skills you need.</li>
+      <li><b>Action</b>Carry out the plan. Expect to make decisions and solve problems.</li>
+      <li><b>Reflection</b>Describe what happened, how you felt, new ideas and questions. Do this whenever something significant happens.</li>
+      <li><b>Demonstration</b>Share what you did and learned, in your portfolio or with an audience.</li>
+    </ol>
+
+    <div class="two" style="margin-top:40px">
+      <div>
+        <h3 style="font-size:24px">Reflection turns experience into learning</h3>
+        <p>At ISH, every experience needs at least one meaningful reflection before it can be marked complete. You don't need to reflect after every session, though. Pick the moments that matter: when you discover something, master a skill, face a challenge, feel strongly, or achieve something worth celebrating.</p>
+        <p>Reflection does not have to be written. Photos with comments, a video, an audio note, a drawing or a song all work. What matters is honesty and depth, not length. <a href="#reflect">How to write a good reflection</a>.</p>
+      </div>
+      <div class="card">
+        <h3>Four elements of a good reflection</h3>
+        <ul class="tick">
+          <li><b>Describe</b> what happened and what was important.</li>
+          <li><b>Express feelings</b> about the experience.</li>
+          <li><b>Generate ideas</b>: rethink your choices and actions.</li>
+          <li><b>Ask questions</b> about people, processes or issues.</li>
+        </ul>
+        <p style="margin:0">Go deeper: instead of "What did I do?", ask "Why did I make this choice?" Instead of "How did I feel?", ask "What choices might have led to different feelings or outcomes?"</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="expected">
+  <div class="wrap">
+    <h2>What's expected of you</h2>
+    <p class="lead">CAS starts at the beginning of DP1 and runs for at least 18 months. Your CAS portfolio lives on ManageBac.</p>
+
+    <div class="tl" aria-label="Three formal CAS interviews">
+      <div><b>Interview 1</b>Start of the Diploma Programme. Talk about your interests, ideas and plans.</div>
+      <div><b>Interview 2</b>End of DP1. Review your progress and your portfolio so far.</div>
+      <div><b>Interview 3</b>End of your CAS programme. Show how you achieved all seven learning outcomes.</div>
+    </div>
+
+    <div class="two" style="margin-top:32px">
+      <div class="card">
+        <h3>You are expected to</h3>
+        <ul class="tick">
+          <li>Take a proactive attitude and understand what CAS is for.</li>
+          <li>Set personal goals and think about your values with reference to the IB learner profile.</li>
+          <li>Do a variety of experiences, some started by you, and at least one CAS project.</li>
+          <li>Keep a reasonable balance between creativity, activity and service.</li>
+          <li>Use the CAS stages where they fit.</li>
+          <li>Discuss your plans with your CAS Coordinator or supervisors, formally and informally.</li>
+          <li>Keep your ManageBac portfolio up to date with evidence and reflections.</li>
+          <li>Show evidence of all seven learning outcomes.</li>
+          <li>Behave appropriately and ethically.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>ISH rules to know</h3>
+        <ul class="tick">
+          <li><b>Get approval first.</b> A CAS supervisor approves each experience before you start, and marks it complete once you have added evidence and a meaningful reflection.</li>
+          <li><b>External supervisors</b> must be adults and not family members, ideally with expertise in the activity. Send your proposal to the CAS Coordinator for advice and approval, and explain to your supervisor what the role involves.</li>
+          <li><b>No double counting.</b> Nothing that is part of your Diploma course requirements (for example coursework or an internal assessment) can count as CAS.</li>
+          <li><b>Learning outcomes:</b> the IB asks for evidence of each outcome at least once. The ISH policy asks you to show each one multiple times.</li>
+          <li><b>Promotion:</b> CAS progress is taken into account in promotion from DP1 to DP2, at the discretion of the DP and CAS Coordinators.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="note"><b>Hours do not count.</b> CAS is about balance, regular commitment and the learning outcomes, not a number of hours.</div>
+  </div>
+</section>
+
+<section class="band" id="outcomes">
+  <div class="wrap">
+    <h2>The seven learning outcomes</h2>
+    <p class="lead">Completing CAS means showing evidence of all seven. Most of that evidence is in your reflections. Not every experience has to cover an outcome. Tap an outcome to see what it can look like.</p>
+    <div id="loList" style="margin-top:20px"></div>
+  </div>
+</section>
+
+<section class="band alt" id="check">
+  <div class="wrap">
+    <h2>Check your plan</h2>
+    <p class="lead">Describe one CAS experience or project you are planning and answer the questions. The check tells you which IB and ISH criteria your plan meets and what to fix before you ask your supervisor for approval.</p>
+    <div class="note"><b>Nothing you enter here is saved or sent anywhere.</b> Everything happens in your own browser and disappears when you close or refresh the page. Put your actual proposal in ManageBac.</div>
+
+    <div class="checker">
+      <form id="chk" autocomplete="off" onsubmit="return false">
+        <fieldset>
+          <legend>About your idea</legend>
+          <div class="q">
+            <p>Give it a short working title <small>Optional, only used in the summary on this page.</small></p>
+            <input type="text" id="title" maxlength="80" placeholder="For example: weekly climbing sessions">
+          </div>
+          <div class="q">
+            <p>Which strand or strands does it fit?</p>
+            <div class="opts">
+              <label class="sc"><input type="checkbox" id="stC"> Creativity</label>
+              <label class="sa"><input type="checkbox" id="stA"> Activity</label>
+              <label class="ss"><input type="checkbox" id="stS"> Service</label>
+            </div>
+          </div>
+          <div class="q">
+            <p>What kind is it?</p>
+            <div class="opts">
+              <label><input type="radio" name="kind" id="kSingle" value="single"> A single experience</label>
+              <label><input type="radio" name="kind" id="kSeries" value="series"> A series of experiences</label>
+              <label><input type="radio" name="kind" id="kProject" value="project"> A CAS project</label>
+            </div>
+          </div>
+        </fieldset>
+        <div id="qs"></div>
+        <fieldset>
+          <legend>Which learning outcomes might it give you evidence for?</legend>
+          <small style="color:var(--soft)">Pick the ones you can realistically aim for. You don't need all of them from one experience.</small>
+          <div class="opts" id="loPick" style="margin-top:10px"></div>
+        </fieldset>
+      </form>
+
+      <aside class="result" id="res" aria-live="polite">
+        <p class="verdict" id="verdict">Start answering</p>
+        <div class="meter"><i id="bar"></i></div>
+        <div id="detail"></div>
+        <div class="btns">
+          <button type="button" id="copy">Copy summary</button>
+          <button type="button" class="ghost" id="reset">Clear all</button>
+        </div>
+        <p class="privacy" id="copyMsg" role="status"></p>
+        <p class="src">This is a self-check only. Your CAS supervisor and the CAS Coordinator make the final decision.</p>
+      </aside>
+    </div>
+
+    <h3 style="margin-top:48px;font-size:24px">Checking your whole programme</h3>
+    <p>Use this before each interview. Tick what you can already show in your ManageBac portfolio.</p>
+    <div class="progbar"><span id="progN">0 of 0</span><div class="meter"><i id="progBar"></i></div></div>
+    <div class="prog" id="prog"></div>
+  </div>
+</section>
+
+
+<section class="band" id="project">
+  <div class="wrap">
+    <h2>Plan your CAS project</h2>
+    <p class="lead">Work through the five CAS stages with your group. When you're happy with the plan, copy it and use it for your proposal in ManageBac.</p>
+    <div class="note"><b>Nothing you type here is saved or sent anywhere.</b> It disappears when you close or refresh the page, so copy your plan before you leave. Keep contact details and personal information out of it: add those in ManageBac.</div>
+    <div class="checker">
+      <form id="pp" autocomplete="off" onsubmit="return false">
+        <fieldset>
+          <legend>The basics</legend>
+          <div class="q"><p>Project title</p><input type="text" id="ppTitle" maxlength="100" placeholder="For example: Saturday bike repair clinic"></div>
+          <div class="q"><p>Focus: what is the project about and why does it matter? <small>For service, name the need you're responding to.</small></p><textarea id="ppFocus" rows="3"></textarea></div>
+          <div class="q"><p>Group members' roles <small>First names or initials are enough. Who leads which part?</small></p><textarea id="ppRoles" rows="3"></textarea></div>
+          <div class="q"><p>Strands</p><div class="opts">
+            <label class="sc"><input type="checkbox" id="ppC"> Creativity</label>
+            <label class="sa"><input type="checkbox" id="ppA"> Activity</label>
+            <label class="ss"><input type="checkbox" id="ppS"> Service</label></div></div>
+          <div class="q"><p>Organisation you're working with or for, if any <small>Name only.</small></p><input type="text" id="ppOrg" maxlength="100"></div>
+          <div class="two">
+            <div class="q"><p>Planned start</p><input type="date" id="ppStart"></div>
+            <div class="q"><p>Planned end</p><input type="date" id="ppEnd"></div>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>How you'll follow the CAS stages</legend>
+          <div class="q"><p>Investigation <small>What did you find out about your interests, skills and (for service) the need? Who did you talk to?</small></p><textarea id="ppInv" rows="3"></textarea></div>
+          <div class="q"><p>Preparation <small>Roles, timeline, resources, skills you need to learn.</small></p><textarea id="ppPrep" rows="3"></textarea></div>
+          <div class="q"><p>Action <small>What will you actually do, and how often?</small></p><textarea id="ppAct" rows="3"></textarea></div>
+          <div class="q"><p>Reflection <small>When and how will you reflect, alone and as a group?</small></p><textarea id="ppRef" rows="3"></textarea></div>
+          <div class="q"><p>Demonstration <small>How will you share what you did and learned?</small></p><textarea id="ppDem" rows="3"></textarea></div>
+        </fieldset>
+        <fieldset>
+          <legend>Safety and approval</legend>
+          <div class="q"><p>Does the project need a risk assessment?</p><div class="opts">
+            <label><input type="radio" name="ppRisk" id="ppRisk_yes" value="yes"> Yes</label>
+            <label><input type="radio" name="ppRisk" id="ppRisk_no" value="no"> No</label>
+            <label><input type="radio" name="ppRisk" id="ppRisk_unsure" value="unsure"> Not sure</label></div></div>
+          <div class="q"><p>Learning outcomes you're aiming for</p><div class="opts" id="ppLo"></div></div>
+        </fieldset>
+      </form>
+      <aside class="result" id="ppRes" aria-live="polite">
+        <p class="verdict" id="ppVerdict">Your plan</p>
+        <div class="meter"><i id="ppBar"></i></div>
+        <div id="ppDetail"></div>
+        <div class="btns">
+          <button type="button" id="ppCopy">Copy plan</button>
+          <button type="button" class="ghost" id="ppReset">Clear all</button>
+        </div>
+        <p class="privacy" id="ppMsg" role="status"></p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="band ideas" id="ideas">
+  <div class="wrap">
+    <h2>Ideas to get you started</h2>
+    <p class="lead">These are starting points, not a list of approved activities. Any idea still has to meet the criteria and be approved by a supervisor. The best ideas come from your own interests.</p>
+    <div class="grid" style="margin-top:22px" id="ideaGrid"></div>
+
+    <h3 style="margin-top:40px;font-size:24px">Four kinds of service</h3>
+    <div class="grid" id="svcGrid"></div>
+
+    <h3 style="margin-top:40px;font-size:24px">Project ideas across strands</h3>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>Strands</th><th>Example project</th></tr></thead>
+      <tbody id="projRows"></tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="band alt" id="reflect">
+  <div class="wrap">
+    <h2>How to write a good reflection</h2>
+    <p class="lead">Reflection is how an experience becomes learning, and it is the main evidence that you've met the learning outcomes. It is not a diary of what you did.</p>
+
+    <div class="rules">
+      <div><b>At least 1</b><span>meaningful reflection for every experience before it can be signed off</span></div>
+      <div><b>Key moments</b><span>reflect when something matters, not after every session</span></div>
+      <div><b>All 7</b><span>learning outcomes must be shown across your reflections</span></div>
+      <div><b>Quality</b><span>beats length: there is no word count</span></div>
+    </div>
+
+    <h3 style="margin-top:36px;font-size:24px">When to reflect</h3>
+    <p>Reflect at the start of an experience (what do you hope to get out of it?), during it when something significant happens, and at the end (what changed?). Good moments: you discover something, master a skill, face a challenge, feel something strongly, or achieve something worth celebrating. Write it soon after, while you still remember the details.</p>
+
+    <h3 style="margin-top:36px;font-size:24px">The building blocks</h3>
+    <p>The first two blocks are the foundation. Blocks 3 and 4 are what make a reflection strong. Blocks 5 and 6 turn it into evidence.</p>
+    <ol class="blocks" id="blockList"></ol>
+
+    <h3 style="margin-top:40px;font-size:24px">Thin vs strong: the same experience, two reflections</h3>
+    <p>Both samples are invented for this site and are not real student work. The labels show which building blocks the strong one uses.</p>
+    <div class="two" style="margin-top:20px">
+      <div class="sample weak">
+        <p><span class="tag">Thin</span> Activity, week 6</p>
+        <p>Today we had climbing again. We did the orange routes. It was fun and I got to the top twice. Next week we will do it again.</p>
+        <p class="src">Only describes what happened. No feelings, no thinking about choices, no questions, no link to growth.</p>
+      </div>
+      <div class="sample">
+        <p><span class="tag">Strong</span> Activity, week 6</p>
+        <p><mark data-k="Describe">I froze halfway up the orange route again, at the same overhang as last week.</mark> <mark data-k="Think">This time I noticed it wasn't my arms giving up, it was that I didn't trust my feet.</mark> <mark data-k="Feel">That surprised me, because I'd assumed climbing was about strength.</mark></p>
+        <p><mark data-k="Describe">My partner suggested I practise the move a metre off the ground first, so I did that five times before trying again.</mark> I made it over. <mark data-k="Feel + Ask">I felt relieved more than proud, which made me wonder why I'm so afraid of falling when I'm on a rope.</mark></p>
+        <p><mark data-k="Next step">Next week I want to try a route that is one grade harder and see if I can plan my foot positions from the ground before I start.</mark> <mark data-k="Ask">I'm also curious whether the same "plan before you go" habit could help me in exams.</mark></p>
+        <p class="src">Link it: this reflection gives evidence for LO2 (a new challenge and skill), LO4 (perseverance) and LO5 (working with a partner). Attach a photo or short video of the climb as evidence.</p>
+      </div>
+    </div>
+
+    <h3 style="margin-top:40px;font-size:24px">Before you submit: check your reflection</h3>
+    <div class="prog" id="rchk"></div>
+    <p class="src">Nothing is saved.</p>
+
+    <div class="two" style="margin-top:36px">
+      <div class="card">
+        <h3>A good reflection is</h3>
+        <ul class="tick"><li>Honest and personal</li><li>What you did, plus how you felt and what you thought</li><li>Specific: real moments, real details</li><li>Sometimes surprising, sometimes difficult</li><li>Helpful for planning what's next</li></ul>
+      </div>
+      <div class="card">
+        <h3>A good reflection is not</h3>
+        <ul class="cross"><li>Only a summary of what happened</li><li>Written to please your supervisor</li><li>Copied, or written by someone (or something) else</li><li>Right or wrong: it isn't marked or graded</li><li>Only ever written</li></ul>
+      </div>
+    </div>
+
+    <h3 style="margin-top:40px;font-size:24px">Questions to get you reflecting</h3>
+    <div class="grid" id="promptGrid"></div>
+
+    <h3 style="margin-top:40px;font-size:24px">Ways to reflect besides writing</h3>
+    <p>Reflections don't have to be written. Photos with short comments, a short video, an audio note, a drawing or comic strip, a poem or song, a letter to your future self, a dialogue with a teammate, a poster after a group project. Choose a form that suits you and the experience. You decide which reflections go into your ManageBac portfolio, as long as together they show all seven learning outcomes.</p>
+  </div>
+</section>
+
+
+<section class="band" id="ethics">
+  <div class="wrap">
+    <h2>Ethics and safety: think before you act</h2>
+    <p class="lead">Good intentions are not enough. CAS asks you to consider the consequences of your choices for you, other people and the environment, and that is learning outcome 7.</p>
+    <div class="grid" id="ethGrid" style="margin-top:22px"></div>
+    <div class="note"><b>Thinking about service abroad, or with children in care?</b> The IB recommends service in your own community first, where you can build a lasting relationship. Short visits to orphanages and other care institutions can do harm: most children in them have at least one living parent, and the IB's teaching materials ask students to investigate what the children's real need is before acting. Talk to the CAS Coordinator before you plan anything like this.</div>
+    <h3 style="margin-top:32px;font-size:24px">What would you do?</h3>
+    <p>Short scenarios to discuss with a friend or your group. There is no single right answer; the point is to think it through.</p>
+    <div class="grid" id="scenGrid"></div>
+  </div>
+</section>
+
+<section class="band alt" id="faq">
+  <div class="wrap">
+    <h2>Frequently asked questions</h2>
+    <p class="lead">If your question isn't here, ask the CAS Coordinator. Nobody gets marked down for asking.</p>
+    <div id="faqList" style="margin-top:20px"></div>
+  </div>
+</section>
+
+<section class="band" id="policy">
+  <div class="wrap">
+    <h2>The ISH CAS policy, in short</h2>
+    <p class="lead">The school's CAS policy explains how CAS works at ISH and who is responsible for what. Here are the parts that matter most to you.</p>
+
+    <div class="dl">
+      <span class="doc" aria-hidden="true"></span>
+      <div><b>ISH Creativity, Activity and Service Policy</b><p>PDF, 11 pages. Version dated October 2021.</p></div>
+      <a class="btn" href="CAS_policy_ISH_Oct_2021.pdf">Download the policy</a>
+    </div>
+
+    <h3 style="font-size:24px">Summary</h3>
+    <p>CAS is part of the Diploma core with the Extended Essay and Theory of Knowledge, and completing it is required for the IB Diploma. It is a personal programme of enjoyable and challenging experiences that you choose, running regularly (ideally weekly) for at least 18 months from the start of the Diploma Programme. You do CAS experiences across the three strands and at least one CAS project. Completion is based on evidence of the seven learning outcomes, recorded in your CAS portfolio on ManageBac. The policy also sets out the CAS stages, how to reflect, and the responsibilities of students, CAS supervisors and the CAS Coordinator.</p>
+
+    <h3 style="font-size:24px;margin-top:28px">Key points for students</h3>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>Topic</th><th>What the policy says</th></tr></thead>
+      <tbody id="polRows"></tbody>
+    </table></div>
+    <div class="note"><b>Something unclear or different from what you were told?</b> Ask the CAS Coordinator. The policy is reviewed periodically, so check that you are reading the latest version.</div>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <div class="wrap two">
+    <div>
+      <h3>About this site</h3>
+      <p>This is a school support site, not an official IB website.</p>
+    </div>
+    <div>
+      <h3>Your privacy</h3>
+      <p>This site does not collect, store or send anything you type. There are no accounts, cookies, analytics, forms that submit, or files loaded from other websites. Like any web host, GitHub, which hosts this site, logs visitors' IP addresses for security. Your CAS work belongs in your ManageBac portfolio only.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const LOS=[
+ ["Identify own strengths and develop areas for growth","You can see yourself as someone with different abilities and skills, some more developed than others.",["You name a strength and a weakness honestly and say how an experience showed them.","You choose an experience because it targets something you want to improve.","You compare where you started with where you ended up."]],
+ ["Demonstrate that challenges have been undertaken, developing new skills in the process","A challenge can be something completely new, or a step up in something you already do.",["You try something unfamiliar and describe what made it hard.","You show a new or improved skill, for example through photos, recordings or a mentor's comment.","You explain what you did when the challenge got difficult."]],
+ ["Demonstrate how to initiate and plan a CAS experience","You can explain how you went from an idea to a plan you carried out, alone or with others.",["You use the CAS stages and can show your plan, timeline and roles.","You start something new or build on an earlier experience.","You explain how reflection changed your plan."]],
+ ["Show commitment to and perseverance in CAS experiences","You take part regularly and engage actively.",["You keep going over weeks or months, with dated evidence.","You plan for problems and adapt when things change.","You describe a setback and how you dealt with it."]],
+ ["Demonstrate the skills and recognize the benefits of working collaboratively","You can show and discuss the benefits and the challenges of working with others.",["You take on different roles in a team.","You listen to and build on other people's ideas.","You reflect honestly on what went well and badly in the group."]],
+ ["Demonstrate engagement with issues of global significance","You understand a global issue and take appropriate action on it, locally, nationally or internationally.",["You link a local problem to a global one, such as waste, inclusion or access to education.","You take concrete action, not only research.","You explain what you learned about the issue and your responsibility."]],
+ ["Recognize and consider the ethics of choices and actions","You are aware of the consequences of your choices and actions when you plan and carry out CAS.",["You identify an ethical question in your experience, such as consent, dignity, safety or who really benefits.","You take cultural context into account when planning.","You take responsibility for a choice and its effects on others."]]
+];
+$('loList').innerHTML=LOS.map((l,i)=>`<details class="lo"><summary><span>LO${i+1}</span>${l[0]}</summary><div class="in"><p>${l[1]}</p><p style="margin-bottom:4px"><b>Evidence might look like:</b></p><ul>${l[2].map(x=>`<li>${x}</li>`).join('')}</ul></div></details>`).join('');
+$('loPick').innerHTML=LOS.map((l,i)=>`<label title="${esc(l[0])}"><input type="checkbox" id="lo${i+1}"> LO${i+1}</label>`).join('');
+
+/* Questions: id, text, hint, shown-when, source, fail message */
+const Q=[
+ {g:"The four IB guidelines",id:"interest",t:"Is it based on your own interest, skill, talent or an opportunity for you to grow?",h:"Something you chose, not something you were told to do.",fix:"Make it personal: say which interest, skill or area for growth it builds on."},
+ {g:"The four IB guidelines",id:"lp",t:"Does it give you opportunities to develop IB learner profile attributes and work towards learning outcomes?",h:"For example being a risk-taker, caring, a communicator, reflective.",fix:"Identify which learner profile attributes and learning outcomes it could develop."},
+ {g:"The four IB guidelines",id:"notdp",t:"Is it separate from your Diploma course requirements?",h:"Coursework, internal assessments, the Extended Essay or required class work cannot count.",fix:"It must not be part of any Diploma course requirement. Inspired by a subject is fine; counted for a subject is not.",yesGood:true},
+ {g:"ISH requirements",id:"sup",t:"Do you have a CAS supervisor who will approve it before you start?",h:"At ISH, experiences are approved in advance by a CAS supervisor.",fix:"Find a supervisor and get approval in ManageBac before you start."},
+ {g:"ISH requirements",id:"supadult",t:"Is your supervisor an adult who is not a family member?",h:"For experiences outside school. Ideally someone with expertise. If you can't find one, ask a member of staff or the CAS Coordinator.",fix:"An external supervisor must be an adult and not a family member.",when:()=>true,na:true},
+ {g:"Creativity",id:"cprod",t:"Will you create or perform something yourself, original or interpretive?",h:"Attending a concert or exhibition on its own doesn't count.",fix:"Creativity needs your own product or performance, not appreciating someone else's.",when:s=>s.C},
+ {g:"Activity",id:"aphys",t:"Does it involve physical exertion that contributes to a healthy lifestyle?",h:"At a level that is a genuine challenge and benefit for you.",fix:"Activity needs real physical exertion that is a challenge for you.",when:s=>s.A},
+ {g:"Activity",id:"agoal",t:"If you already do this sport or activity, have you set a new personal goal?",h:"Continuing something you already do is fine, with goals that extend you.",fix:"Set a specific new goal so it develops you, not only maintains what you do.",when:s=>s.A,na:true},
+ {g:"Service",id:"sneed",t:"Have you identified a real (authentic) need, ideally checked with the people or organisation involved?",h:"Use the investigation stage to confirm the need.",fix:"Investigate and confirm the need with the community or partner first.",when:s=>s.S},
+ {g:"Service",id:"srecip",t:"Will you work with the community so both sides benefit, rather than doing something to them?",h:"Service is collaborative and reciprocal.",fix:"Plan how you'll work with community members and how they will benefit.",when:s=>s.S},
+ {g:"Service",id:"sunpaid",t:"Is it unpaid?",h:"CAS service experiences are unpaid.",fix:"Paid work cannot count as service.",when:s=>s.S},
+ {g:"CAS project",id:"pcollab",t:"Is it collaborative, with other students or with members of the wider community, all contributing?",h:"The main purpose of the project is sustained collaboration.",fix:"A CAS project must be done with others, with everyone contributing.",when:s=>s.kind==='project'},
+ {g:"CAS project",id:"pmonth",t:"Will it last at least one month, from planning to completion?",h:"Longer projects are encouraged.",fix:"Plan for at least one month from planning to completion.",when:s=>s.kind==='project'},
+ {g:"CAS project",id:"pstages",t:"Will you use the five CAS stages and have a clear purpose and goals?",h:"Investigation, preparation, action, reflection, demonstration.",fix:"Write out how you'll use each CAS stage and set clear goals.",when:s=>s.kind==='project'},
+ {g:"CAS project",id:"pservice",t:"For a service project: is the need agreed with partners, are risks assessed and is it approved by the school?",h:"Also plan how you'll evaluate the benefits for everyone involved.",fix:"For a service project, agree the need with partners, assess risks and get school approval.",when:s=>s.kind==='project'&&s.S}
+];
+const OPTS=q=>[["yes","Yes"],["no","No"],["unsure","Not sure"]].concat(q.na?[["na","Doesn't apply"]]:[]);
+let html='',last='';
+Q.forEach(q=>{
+ if(q.g!==last){if(last)html+='</fieldset>';html+=`<fieldset data-g="${q.g}"><legend>${q.g}</legend>`;last=q.g}
+ html+=`<div class="q" data-q="${q.id}"><p>${q.t}<small>${q.h}</small></p><div class="opts">${OPTS(q).map(o=>`<label><input type="radio" name="${q.id}" id="${q.id}_${o[0]}" value="${o[0]}"> ${o[1]}</label>`).join('')}</div></div>`;
+});
+$('qs').innerHTML=html+'</fieldset>';
+
+const state=()=>({C:$('stC').checked,A:$('stA').checked,S:$('stS').checked,kind:(document.querySelector('input[name=kind]:checked')||{}).value});
+const val=id=>(document.querySelector(`input[name="${id}"]:checked`)||{}).value;
+let summary='';
+
+function update(){
+ const s=state();
+ document.querySelectorAll('[data-q]').forEach(el=>{const q=Q.find(x=>x.id===el.dataset.q);el.hidden=q.when?!q.when(s):false});
+ document.querySelectorAll('#qs fieldset').forEach(f=>{f.hidden=![...f.querySelectorAll('[data-q]')].some(d=>!d.hidden)});
+ const live=Q.filter(q=>!q.when||q.when(s));
+ const fails=[],unsure=[],todo=[];let ok=0;
+ if(!(s.C||s.A||s.S))todo.push("Pick at least one strand.");
+ if(!s.kind)todo.push("Choose what kind of experience it is.");
+ live.forEach(q=>{const v=val(q.id);if(!v)todo.push(q.t);else if(v==='yes'||v==='na')ok++;else if(v==='no')fails.push(q);else unsure.push(q)});
+ const los=LOS.map((_,i)=>$('lo'+(i+1)).checked?i+1:0).filter(Boolean);
+ const total=live.length+2,done=ok+(s.C||s.A||s.S?1:0)+(s.kind?1:0);
+ $('bar').style.width=Math.round(100*done/total)+'%';
+ const res=$('res');res.className='result';
+ let v;
+ if(fails.length){v="Not ready yet";res.classList.add('no')}
+ else if(todo.length||unsure.length){v=todo.length?"Keep going":"Nearly there";res.classList.add('part')}
+ else{v="Meets the criteria";res.classList.add('ok')}
+ $('verdict').textContent=v;
+ const strands=['C','A','S'].filter(k=>s[k]).map(k=>({C:'Creativity',A:'Activity',S:'Service'})[k]);
+ let d=`<p style="margin:0">${done} of ${total} checks passed.</p>`;
+ if(fails.length)d+=`<h3>Fix before asking for approval</h3><ul>${fails.map(q=>`<li>${q.fix}</li>`).join('')}</ul>`;
+ if(unsure.length)d+=`<h3>Check with your supervisor</h3><ul>${unsure.map(q=>`<li>${q.t}</li>`).join('')}</ul>`;
+ if(todo.length&&todo.length<=4)d+=`<h3>Still to answer</h3><ul>${todo.map(t=>`<li>${t}</li>`).join('')}</ul>`;
+ else if(todo.length)d+=`<p class="src">${todo.length} questions still to answer.</p>`;
+ if(!fails.length&&!todo.length&&!unsure.length)d+=`<p>Your plan meets the IB guidelines and ISH requirements on this checklist. Next step: write your proposal in ManageBac and ask your supervisor to approve it.</p>`;
+ d+=`<h3>Learning outcomes you're aiming for</h3><div class="lochips">${LOS.map((_,i)=>`<span class="${los.includes(i+1)?'on':''}">LO${i+1}</span>`).join('')}</div>`;
+ if(s.kind==='single')d+=`<p class="src">Single experiences count, but a strong programme is more than one-off events.</p>`;
+ $('detail').innerHTML=d;
+ const title=$('title').value.trim();
+ summary=[`CAS plan self-check: ${title||'untitled idea'}`,`Strands: ${strands.join(', ')||'none chosen'}`,`Type: ${s.kind||'not chosen'}`,`Result: ${v}`,
+  ...(fails.length?['To fix:',...fails.map(q=>'- '+q.fix)]:[]),...(unsure.length?['To check:',...unsure.map(q=>'- '+q.t)]:[]),
+  `Learning outcomes aimed for: ${los.map(n=>'LO'+n).join(', ')||'none chosen'}`].join('\n');
+}
+$('chk').addEventListener('change',update);$('chk').addEventListener('input',update);
+$('reset').addEventListener('click',()=>{$('chk').reset();$('copyMsg').textContent='';update()});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(summary);$('copyMsg').textContent='Copied. Paste it into your ManageBac proposal if it helps.'}catch(e){$('copyMsg').textContent='Copying was blocked by your browser. Select the text and copy it yourself.'}});
+update();
+
+const PROG=["I have a plan for my CAS programme","I am doing CAS regularly (ideally weekly) and will keep going for at least 18 months","I can use the CAS stages when I plan experiences","I have a balance between creativity, activity and service","I have done, or planned, at least one CAS project lasting at least a month",...LOS.map((l,i)=>`Evidence for LO${i+1}: ${l[0].charAt(0).toLowerCase()+l[0].slice(1)}`),"I have reflected on significant CAS experiences","Supervisor comments are on ManageBac where needed","Interview 1 completed","Interview 2 completed","Interview 3 completed","My CAS portfolio is complete"];
+$('prog').innerHTML=PROG.map((p,i)=>`<label><input type="checkbox" id="pg${i}"><span>${p}</span></label>`).join('');
+const prog=()=>{const n=document.querySelectorAll('#prog input:checked').length;$('progN').textContent=`${n} of ${PROG.length}`;$('progBar').style.width=(100*n/PROG.length)+'%'};
+$('prog').addEventListener('change',prog);prog();
+
+const IDEAS=[
+ ["var(--c)","Creativity",["Learn an instrument, or compose and record your own piece","Start a photography series around a theme","Write and illustrate a short story collection or comic","Design and build a website for a club or cause","Join a drama production, choir or band, on stage or backstage","Cook your way through a cuisine and create your own recipes"]],
+ ["var(--a)","Activity",["Join a club for a sport you've never tried","Train for a set goal, such as a 10 km run or a climbing grade","Take dance, martial arts or yoga classes","Plan a personal fitness programme and track it","Cycle, hike or kayak routes you plan yourself","Coach or referee, if it keeps you physically active"]],
+ ["var(--s)","Service",["Tutor younger students or newcomers learning a language","Help at an animal shelter on a regular schedule","Run a recycling or anti-waste campaign at school","Visit a care home regularly and plan activities with residents","Build or improve a website for a local charity","Organise a clean-up and analyse what you collect"]]
+];
+$('ideaGrid').innerHTML=IDEAS.map(([c,h,l])=>`<div class="card"><h3><i style="background:${c}"></i>${h}</h3><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+const SVC=[["Direct service","You work face to face with people, the environment or animals.","Tutoring, gardening with community members, helping at an animal shelter."],["Indirect service","You don't meet the people who benefit, but you've checked your work helps them.","Redesigning a charity's website, writing picture books for language learners, growing seedlings to plant."],["Advocacy","You speak up for a cause to get people to act.","An awareness campaign on hunger, a play about bullying, a video on clean water."],["Research","You collect and analyse information to influence policy or practice.","Environmental surveys for the school, interviewing people about isolation or homelessness."]];
+$('svcGrid').innerHTML=SVC.map(([h,d,e])=>`<div class="card"><h3>${h}</h3><p>${d}</p><p class="src" style="margin:0">For example: ${e}</p></div>`).join('');
+const PROJ=[["Creativity","A group plans, designs and creates a mural"],["Activity","Students organise a sports team with training sessions and matches"],["Service","Students set up and run tutoring for people in need"],["Creativity and activity","Students choreograph a routine for their marching band"],["Service and activity","Students plan, plant and maintain a garden with community members"],["Service and creativity","Students design and make backpacks from recycled materials for children who need them"],["All three","Students rehearse and perform a dance production for a retirement home"]];
+$('projRows').innerHTML=PROJ.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('');
+const PROMPTS=[["Before","Will it be enjoyable?","What new possibilities or challenges could it give me?","What might the consequences be for me, others and the environment?","Which learning outcomes could it address?"],["During","Why did I make this particular choice?","What happened that prompted particular feelings?","In what ways am I being challenged to think differently?"],["After","What did I learn about myself and others?","What would I do differently, and why?","How did this reflect my own ideas and values?","What do I want to try next?"]];
+$('promptGrid').innerHTML=PROMPTS.map(([h,...l])=>`<div class="card"><h3>${h}</h3><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+
+const POL=[
+ ["Why CAS","Completing CAS is required for the IB Diploma. It is part of the core with the Extended Essay and Theory of Knowledge."],
+ ["Timing","Starts at the beginning of the DP and continues regularly, ideally weekly, for at least 18 months."],
+ ["What you do","A variety of CAS experiences, some self-initiated, plus at least one CAS project."],
+ ["Balance","Your portfolio should show a balance between creativity, activity and service."],
+ ["Learning outcomes","Show evidence of all seven. The policy asks you to meet each outcome multiple times."],
+ ["Criteria","Each experience is based on your interest or growth, fits a strand, develops the learning outcomes, is approved in advance and is not part of your Diploma course requirements."],
+ ["CAS project","Collaborative and sustained, at least one month, using the CAS stages."],
+ ["Approval and completion","A CAS supervisor approves an experience before you start, and marks it complete once you've added substantial evidence and a meaningful reflection."],
+ ["External supervisors","An adult who is not a family member, ideally an expert. Send outside-school proposals to the CAS Coordinator. You are responsible for explaining the role to your supervisor."],
+ ["Portfolio","Kept on ManageBac. Evidence and reflections can be written, photos, audio, video, links or scans."],
+ ["Interviews","Three formal, documented interviews with the CAS Coordinator."],
+ ["Promotion","CAS is taken into account in promotion from DP1 to DP2, at the discretion of the DP and CAS Coordinators."],
+ ["Behaviour","Behave appropriately and ethically in your choices and actions."]
+];
+$('polRows').innerHTML=POL.map(([a,b])=>`<tr><td><b>${a}</b></td><td>${b}</td></tr>`).join('');
+/* project planner */
+$('ppLo').innerHTML=LOS.map((l,i)=>`<label title="${esc(l[0])}"><input type="checkbox" id="ppLo${i+1}"> LO${i+1}</label>`).join('');
+const PPF=[["ppTitle","Title"],["ppFocus","Focus"],["ppRoles","Roles"],["ppOrg","Organisation"],["ppInv","Investigation"],["ppPrep","Preparation"],["ppAct","Action"],["ppRef","Reflection"],["ppDem","Demonstration"]];
+const pd=d=>{if(!d)return null;const [y,m,dd]=d.split('-').map(Number);return new Date(y,m-1,dd)};
+let ppText='';
+function ppUpdate(){
+ const g=id=>$(id).value.trim();
+ const st=[['ppC','Creativity'],['ppA','Activity'],['ppS','Service']].filter(x=>$(x[0]).checked).map(x=>x[1]);
+ const risk=(document.querySelector('input[name=ppRisk]:checked')||{}).value;
+ const los=LOS.map((_,i)=>$('ppLo'+(i+1)).checked?'LO'+(i+1):'').filter(Boolean);
+ const req=["ppTitle","ppFocus","ppRoles","ppInv","ppPrep","ppAct","ppRef","ppDem"];
+ const filled=req.filter(id=>g(id)).length+(st.length?1:0)+(g('ppStart')&&g('ppEnd')?1:0)+(risk?1:0)+(los.length?1:0);
+ const total=req.length+4;
+ $('ppBar').style.width=Math.round(100*filled/total)+'%';
+ const warn=[],ok=[];
+ const a=pd(g('ppStart')),b=pd(g('ppEnd'));
+ if(a&&b){const m=new Date(a);m.setMonth(m.getMonth()+1);
+  if(b<a)warn.push("The end date is before the start date.");
+  else if(b<m)warn.push("A CAS project should last at least one month from planning to completion.");
+  else ok.push("Lasts at least one month.");}
+ if(!st.length)warn.push("Choose at least one strand.");else ok.push("Strands: "+st.join(', ')+".");
+ if(!g('ppRoles'))warn.push("A CAS project must be collaborative. Add your group's roles.");else ok.push("Roles described.");
+ if(st.includes('Service')&&!g('ppInv'))warn.push("For service, use the investigation stage to confirm the need with the people involved.");
+ if(st.includes('Service'))warn.push("For a service project, agree the need with your partners, assess the risks and get school approval.");
+ if(risk==='unsure')warn.push("Ask your supervisor whether you need a risk assessment.");
+ if(risk==='yes')warn.push("Complete the risk assessment before you start the action stage.");
+ const done=filled===total;
+ $('ppVerdict').textContent=done?"Plan complete":`${filled} of ${total} parts filled in`;
+ $('ppRes').className='result '+(done&&!warn.some(w=>/before the start|at least one month|Choose|collaborative/.test(w))?'ok':'part');
+ $('ppDetail').innerHTML=(ok.length?`<h3>Looking good</h3><ul>${ok.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'')+(warn.length?`<h3>Check these</h3><ul>${warn.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'')+`<p class="src">Next: put the plan into ManageBac and ask your supervisor to approve it before you start.</p>`;
+ ppText=[`CAS project plan: ${g('ppTitle')||'untitled'}`,`Strands: ${st.join(', ')||'not chosen'}`,`Dates: ${g('ppStart')||'?'} to ${g('ppEnd')||'?'}`,
+  ...PPF.slice(1).map(([id,l])=>`${l}: ${g(id)||'-'}`),`Risk assessment needed: ${risk||'not answered'}`,`Learning outcomes: ${los.join(', ')||'none chosen'}`].join('\n');
+}
+$('pp').addEventListener('input',ppUpdate);$('pp').addEventListener('change',ppUpdate);
+$('ppReset').addEventListener('click',()=>{$('pp').reset();$('ppMsg').textContent='';ppUpdate()});
+$('ppCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(ppText);$('ppMsg').textContent='Copied. Paste it into your ManageBac proposal.'}catch(e){$('ppMsg').textContent='Copying was blocked by your browser. Select the text and copy it yourself.'}});
+ppUpdate();
+
+/* ethics */
+const ETH=[
+ ["Check the need is real","Ask the people or organisation you want to help what they need before you plan. Doing something to a community without asking is not service."],
+ ["Do a risk assessment","Solo activities, outdoor activities and service projects may need one before you start. Your supervisor and the school must approve service projects."],
+ ["Find out what's required","Some organisations need an induction, training or official checks before you can work with them, especially with children. Ask before your first visit."],
+ ["Respect people's dignity and culture","Learn about the people you'll work with first. Ask permission before taking or sharing photos of anyone, and follow the school's safeguarding and child protection rules."],
+ ["Keep your commitments","Other people rely on you. If you can't make a session, tell your supervisor and the group in advance."],
+ ["Be honest in your portfolio","Record what really happened, including what went wrong. Reflections are about learning, not looking perfect."]
+];
+$('ethGrid').innerHTML=ETH.map(([h,p])=>`<div class="card"><h3>${h}</h3><p>${p}</p></div>`).join('');
+const SCEN=[
+ "You promised to help at a care home every week, but a friend has offered you a ticket to a concert on the same evening. What do you need to consider?",
+ "You signed up for a clean-up because your friends did, and you're barely taking part. Does your attitude change the outcome?",
+ "Your group prepared health information for a refugee centre without learning about the residents' customs, and the centre asked you to come back better prepared. What should you have done?",
+ "Two teammates keep missing training. How does that affect the rest of the team, and what would you say to them?",
+ "You arrive to help at a preschool and find you needed a check or induction first. Whose responsibility was it to find out?"
+];
+$('scenGrid').innerHTML=SCEN.map(t=>`<div class="card"><p style="margin:0">${t}</p></div>`).join('');
+
+/* FAQ */
+const FAQ=[
+ ["Do I need CAS to get the Diploma?","Yes. Completing CAS is a requirement for the IB Diploma, even though it isn't graded. At ISH, CAS progress is also taken into account for promotion from DP1 to DP2."],
+ ["Do I count hours?","No. What matters is regular commitment, a balance across the three strands, and evidence of the seven learning outcomes."],
+ ["Can I use things I already do?","Yes. Your club sport, music lessons or volunteering can count, as long as you set new goals that stretch you. Some of your experiences should also be ones you set up yourself."],
+ ["What doesn't count?","Anything that is part of your Diploma course requirements (coursework, internal assessments, TOK or the EE), paid work as service, and only watching or attending something (such as a concert) as creativity."],
+ ["How many strands should I have going at once?","The IB asks for a reasonable balance across all three over your programme. At ISH, aim to have creativity, activity and service all running at the same time, and set up the next experience for a strand as soon as one ends."],
+ ["When should I start?","At the start of DP1. At ISH, aim to have an experience set up for each strand on ManageBac before the autumn break (herfstvakantie)."],
+ ["How many learning outcomes should I pick for each experience?","On ManageBac, choose 1 to 3 per experience, and only ones you'll actually show in your reflections. Not every experience has to cover an outcome, but by the end you need evidence of all seven."],
+ ["Can I do the CAS project alone?","No. A CAS project must be collaborative, with other students or with members of the community, and everyone contributing."],
+ ["Can I do two CAS projects at the same time?","Yes. Nothing in the IB rules or the ISH policy stops you, and the IB encourages doing more than one CAS project during your programme if you can. Each one must still be a real CAS project: collaborative, lasting at least a month, planned with the CAS stages, approved before you start, and with you actively contributing to both. Be honest with yourself about time: two half-done projects are worse than one good one. Check with the CAS Coordinator first."],
+ ["Does the CAS project have to be service?","No. It can cover any one strand, or combine two or all three."],
+ ["How often should I reflect?","Every experience needs at least one meaningful reflection before it can be signed off. Beyond that, reflect at significant moments, not after every session: at the start, during and at the end of a series of experiences. Don't save it all for the end of the year."],
+ ["Can I keep some reflections private?","Yes. You decide which reflections go into your portfolio, as long as the ones you include give evidence for all seven learning outcomes."],
+ ["Who can be my supervisor?","An adult who isn't a family member, ideally someone with expertise in the activity, such as a coach or music teacher. If you can't find one for an outside activity, ask a member of staff or the CAS Coordinator."],
+ ["Can I do service abroad?","The IB encourages local service first. International service needs a well-understood, confirmed need and a risk assessment. Talk to the CAS Coordinator before you plan it."],
+ ["I'm behind. What should I do?","Talk to the CAS Coordinator now. The earlier a gap is spotted, the easier it is to fix."],
+ ["My experience got cancelled, or I got injured.","Tell your supervisor and the CAS Coordinator, reflect on what happened, and set up a replacement for that strand. Activity can be adapted to your circumstances."],
+ ["What if I don't complete CAS?","You won't be awarded the IB Diploma. At ISH, incomplete CAS in DP1 can also affect promotion to DP2."]
+];
+$('faqList').innerHTML=FAQ.map(([q,a])=>`<details class="lo"><summary>${q}</summary><div class="in"><p>${a}</p></div></details>`).join('');
+
+const BLOCKS=[
+ ["Describe","What happened? Keep it short and specific: one moment, not the whole term.","\u201cI froze halfway up the route, at the same overhang as last week.\u201d"],
+ ["Feel","How did you feel, and why? Name the emotion honestly.","\u201cI felt relieved more than proud.\u201d"],
+ ["Think","Rethink your choices. Why did you act as you did? What would you change? What did you notice about yourself or others?","\u201cIt wasn't my arms giving up, it was that I didn't trust my feet.\u201d"],
+ ["Ask","What questions does it raise about you, other people, the process or the issue?","\u201cWhy am I so afraid of falling when I'm on a rope?\u201d"],
+ ["Link","Which learning outcome does this show, and how? Point to the specific moment that proves it. Not every reflection has to cover an outcome.","\u201cTrying a harder grade is a new challenge (LO2).\u201d"],
+ ["Evidence and next step","Attach proof (photo, video, audio, document) on ManageBac, and say what you'll do next.","\u201cNext week I'll plan my foot positions before I start.\u201d"]
+];
+$('blockList').innerHTML=BLOCKS.map(([h,p,e])=>`<li><b>${h}</b>${p}<i>${e}</i></li>`).join('');
+const RCHK=["It's about a specific moment that mattered, not a list of everything I did","It goes beyond what happened: I say how I felt and what I thought","I explain why I made choices, or what I'd do differently","I ask at least one real question, about me, others or the issue","If I claim a learning outcome, I show exactly where and how I met it","It's honest and in my own words","Evidence (photo, video, audio or a document) is attached in ManageBac","It's saved under the right experience in ManageBac"];
+$('rchk').innerHTML=RCHK.map((t,i)=>`<label><input type="checkbox" id="rc${i}"><span>${t}</span></label>`).join('');
+
+}
+</script>
+</body>
+</html>
